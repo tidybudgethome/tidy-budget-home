@@ -1,26 +1,211 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Magazine palette: white paper, near-black ink, one terracotta accent. */
+@theme {
+  --color-paper: #ffffff;
+  --color-panel: #f3f3f3;
+  --color-ink: #1a1a1a;
+  --color-muted: #666666;
+  --color-line: #e2e2e2;
+  --color-accent: #b5523b;
+  --color-accent-dark: #8f3e2c;
+
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  details > summary {
+    list-style: none;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Archivo headline style for non-heading elements (logo, list titles) */
+.font-display {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Small uppercase label used for categories and section names */
+@utility kicker {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Article typography ---------- */
+.prose {
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.75;
+  color: var(--color-ink);
+}
+.prose > * + * {
+  margin-top: 1.25em;
+}
+.prose h2 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-top: 2.2em;
+  margin-bottom: 0.5em;
+}
+.prose h3 {
+  font-size: 1.3rem;
+  line-height: 1.3;
+  margin-top: 1.8em;
+  margin-bottom: 0.4em;
+}
+.prose a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.prose a:hover {
+  color: var(--color-accent);
+}
+.prose strong {
+  font-weight: 600;
+}
+.prose ul,
+.box-body ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+.prose ol,
+.box-body ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose li + li,
+.box-body li + li {
+  margin-top: 0.4em;
+}
+.prose li::marker {
+  color: var(--color-muted);
+}
+.prose blockquote {
+  border-left: 2px solid var(--color-accent);
+  padding-left: 1em;
+  font-weight: 500;
+  font-size: 1.15em;
+}
+.prose img {
+  width: 100%;
+  height: auto;
+  margin-top: 2em;
+  margin-bottom: 2em;
+}
+.prose hr {
+  border-color: var(--color-line);
+  margin: 2.5em 0;
+}
+.prose .table-wrap {
+  overflow-x: auto;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.prose th,
+.prose td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.6em 0.75em;
+  text-align: left;
+}
+.prose th {
+  font-weight: 600;
+  border-bottom: 2px solid var(--color-ink);
+}
+.prose .not-prose ul {
+  list-style: none;
+  padding-left: 0;
+}
+.prose .not-prose .box-body ul {
+  list-style: disc;
+  padding-left: 1.3em;
+}
+.prose .not-prose .box-body ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.box-body > * + * {
+  margin-top: 0.6em;
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .no-print,
+  header,
+  footer,
+  nav,
+  .ad-slot {
+    display: none !important;
+  }
+  body[data-print-checklist] * {
+    visibility: hidden;
+  }
+  body[data-print-checklist] .checklist.print-target,
+  body[data-print-checklist] .checklist.print-target * {
+    visibility: visible;
+  }
+  body[data-print-checklist] .checklist.print-target {
+    position: absolute;
+    inset: 0 0 auto 0;
+    border: none;
+  }
+}
+
+/* ---------- Homepage hero: gentle fade-up, CSS only ---------- */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-in {
+  animation: hero-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none;
+  }
+}
+
+/* Table of contents: thin scrollbar when the list is taller than the screen */
+.toc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
 }

@@ -1,0 +1,55 @@
+# Sveltia CMS settings. Open https://tidyhomebudget.com/admin/ to write posts.
+# Every "Publish" saves an MDX file to GitHub, and Cloudflare Pages rebuilds the site (1 to 2 minutes).
+
+backend:
+  name: github
+  repo: GITHUB_USERNAME/tidy-budget-home # TODO: change to the real GitHub username/repo
+  branch: main
+  # TODO: URL of the free sveltia-cms-auth Cloudflare Worker (see README, "Admin login")
+  base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+site_url: https://tidyhomebudget.com
+logo_url: /icon.svg
+
+collections:
+  - name: blog
+    label: Blog Posts
+    label_singular: Blog Post
+    folder: content/blog
+    extension: mdx
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: slug
+        label: URL slug
+        widget: string
+        required: false
+        hint: "Optional. lowercase-words-with-dashes. Leave empty to use the title."
+        pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Use lowercase letters, numbers and dashes only"]
+      - { name: date, label: Publish date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - name: category
+        label: Category
+        widget: select
+        options:
+          - { label: "Kitchen and Food Money", value: "kitchen-and-food-money" }
+          - { label: "10 to 15 Minute Daily Systems", value: "daily-systems" }
+          - { label: "Simple Family Budgeting", value: "family-budgeting" }
+      - { name: excerpt, label: "Excerpt (used as meta description, 140 to 160 characters)", widget: text }
+      - { name: coverImage, label: Cover image (1200 x 675), widget: image }
+      - { name: coverAlt, label: Cover image description (alt text), widget: string }
+      - { name: keywords, label: Keywords, widget: list, required: false }
+      - { name: featured, label: Featured on homepage, widget: boolean, default: false }
+      - { name: popular, label: 'Show in "Start Here"', widget: boolean, default: false }
+      - { name: draft, label: "Draft (hidden from the live site)", widget: boolean, default: false }
+      - name: body
+        label: Article (Markdown / MDX)
+        widget: text
+        hint: "Paste the article here. Boxes like <SavingsBox>, <ShoppingList>, <QuickTip> and <Checklist> work. See content/post-template.mdx."

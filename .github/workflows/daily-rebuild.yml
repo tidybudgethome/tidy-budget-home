@@ -1,0 +1,25 @@
+# Rebuilds the live site every morning so scheduled posts (date in the
+# future) go live on their day. Needs one repository secret:
+#   CF_PAGES_DEPLOY_HOOK = the Cloudflare Pages deploy hook URL
+#   (Cloudflare > Workers & Pages > tidy-budget-home > Settings > Builds > Deploy hooks)
+name: Daily rebuild
+
+on:
+  schedule:
+    # 10:05 UTC = 5:05 or 6:05 AM US Eastern, depending on daylight saving
+    - cron: "5 10 * * *"
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages build
+        env:
+          HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "CF_PAGES_DEPLOY_HOOK secret is not set; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"

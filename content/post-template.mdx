@@ -1,0 +1,54 @@
+---
+# Copy this file into content/blog/ and rename it to <slug>.mdx
+title: "Post title"
+slug: "post-title-in-lowercase-with-dashes"
+date: "2026-12-31"
+# One of: kitchen-and-food-money | daily-systems | family-budgeting
+category: "kitchen-and-food-money"
+excerpt: "One or two sentences, 140 to 160 characters. Shown on cards and in Google."
+coverImage: "/images/uploads/post-title.webp"
+coverAlt: "Describe the cover photo"
+keywords:
+  - main keyword
+  - second keyword
+featured: false
+popular: false
+draft: false
+---
+
+Intro paragraph goes here. Do not add an H1: the title above is the H1.
+
+<SavingsBox amount="$25" period="month">
+Optional: how this number was worked out.
+</SavingsBox>
+
+## A section heading (H2, shows in the table of contents)
+
+Normal Markdown text, **bold**, [links](/blog/another-post-slug), lists and tables all work.
+
+<ShoppingList total="about $20 before tax">
+
+- Item name, store: **$1.25**
+- Item name, store: **$5.97**
+
+</ShoppingList>
+
+### A smaller heading (H3)
+
+1. Step one
+2. Step two
+
+<QuickTip>
+One short practical tip.
+</QuickTip>
+
+<Checklist
+  id="unique-checklist-id"
+  title="Checklist title"
+  items={[
+    "First task",
+    "Second task"
+  ]}
+/>
+
+![Describe the image](/images/uploads/photo-name.webp)
