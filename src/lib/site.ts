@@ -19,7 +19,7 @@ export const site = {
   },
   web3formsKey: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "",
   newsletterAction: process.env.NEXT_PUBLIC_NEWSLETTER_ACTION || "",
-  pinterestUrl: process.env.NEXT_PUBLIC_PINTEREST_URL || "https://www.pinterest.com/tidyybudgethome/",
+  pinterestUrl: process.env.NEXT_PUBLIC_PINTEREST_URL || "https://www.pinterest.com/TidyHomeBudget/",
 };
 
 export type Category = {
@@ -45,7 +45,7 @@ export const categories: Category[] = [
       "Nightly resets, laundry and cleaning routines that keep a family home tidy in 10 to 15 minutes a day.",
   },
   {
-    slug: "family-budgeting",
+    slug: "simple-family-budgeting",
     name: "Simple Family Budgeting",
     short: "Budgeting",
     description:

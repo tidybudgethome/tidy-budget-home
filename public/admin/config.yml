@@ -41,7 +41,7 @@ collections:
         options:
           - { label: "Kitchen and Food Money", value: "kitchen-and-food-money" }
           - { label: "10 to 15 Minute Daily Systems", value: "daily-systems" }
-          - { label: "Simple Family Budgeting", value: "family-budgeting" }
+          - { label: "Simple Family Budgeting", value: "simple-family-budgeting" }
       - { name: excerpt, label: "Excerpt (used as meta description, 140 to 160 characters)", widget: text }
       - { name: coverImage, label: Cover image (1200 x 675), widget: image }
       - { name: coverAlt, label: Cover image description (alt text), widget: string }

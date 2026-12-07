@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import GithubSlugger from "github-slugger";
-import { getCategory } from "./site";
+import { categories, getCategory } from "./site";
 
 const POSTS_DIR = path.join(process.cwd(), "content", "blog");
 
@@ -76,7 +76,7 @@ function readPostFile(file: string): Post {
   const cat = getCategory(category);
   if (!cat) {
     throw new Error(
-      `Post "${file}" has unknown category "${category}". Use one of: kitchen-and-food-money, daily-systems, family-budgeting`,
+      `Post "${file}" has unknown category "${category}". Use one of: ${categories.map((c) => c.slug).join(", ")}`,
     );
   }
   if (!data.title) throw new Error(`Post "${file}" is missing a title`);

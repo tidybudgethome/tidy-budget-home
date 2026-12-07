@@ -35,7 +35,7 @@ No code changes are ever needed. The homepage, blog list, category pages, search
 | `title` | yes | Becomes the H1 and the Google title |
 | `slug` | no | `lowercase-with-dashes`. Defaults to the file name |
 | `date` | yes | `YYYY-MM-DD`. A future date schedules the post: it stays hidden until that day (US Eastern) |
-| `category` | yes | `kitchen-and-food-money`, `daily-systems` or `family-budgeting` |
+| `category` | yes | `kitchen-and-food-money`, `daily-systems` or `simple-family-budgeting` |
 | `excerpt` | yes | 140 to 160 characters. Card text and meta description. The build prints a warning if it is shorter than 140 |
 | `coverImage` | yes | Path under `/images/...` |
 | `coverAlt` | recommended | Describes the photo |
