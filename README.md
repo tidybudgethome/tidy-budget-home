@@ -48,6 +48,12 @@ No code changes are ever needed. The homepage, blog list, category pages, search
 ### Boxes you can use inside an article
 
 ```mdx
+<KeyTakeaways>
+
+- 3 to 5 short, direct answers. Put this right after the intro.
+
+</KeyTakeaways>
+
 <SavingsBox amount="$25 to $35" period="week">How the number was worked out.</SavingsBox>
 
 <ShoppingList total="about $22 before tax">
@@ -62,6 +68,12 @@ No code changes are ever needed. The homepage, blog list, category pages, search
 ```
 
 Checklist ticks are saved in the reader's browser and each checklist has a Print button.
+
+### Search and AI answers (SEO, AEO, GEO)
+
+- **FAQ:** write an H2 called `Frequently Asked Questions` with each question as an H3 (`### Question?`) and the answer below it. The page adds FAQPage structured data by itself.
+- **Key takeaways:** a `<KeyTakeaways>` list after the intro gives Google and AI assistants a short answer to quote.
+- **llms.txt:** `/llms.txt` lists every live article for AI assistants and updates on every build.
 
 The page adds by itself: reading progress bar, table of contents (from H2/H3), an ad and the newsletter box in the middle of the article, share buttons, author box, related articles and previous/next links.
 

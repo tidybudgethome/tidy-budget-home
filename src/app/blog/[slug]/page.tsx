@@ -9,6 +9,7 @@ import { AuthorBox, JsonLd, PrevNext, SectionHeading } from "@/components/Articl
 import Toc from "@/components/Toc";
 import { ReadingProgress, ShareButtons } from "@/components/ClientBits";
 import {
+  extractFaqs,
   extractHeadings,
   formatDate,
   getAdjacentPosts,
@@ -69,6 +70,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
   const related = getRelatedPosts(post);
   const { prev, next } = getAdjacentPosts(post.slug);
   const url = absoluteUrl(`/blog/${post.slug}`);
+  const faqs = extractFaqs(post.content);
   const image = absoluteUrl(post.coverImage || site.defaultOgImage);
 
   return (
@@ -170,6 +172,19 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
               { "@type": "ListItem", position: 3, name: post.title, item: url },
             ],
           },
+          ...(faqs.length >= 2
+            ? [
+                {
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: faqs.map((f) => ({
+                    "@type": "Question",
+                    name: f.question,
+                    acceptedAnswer: { "@type": "Answer", text: f.answer },
+                  })),
+                },
+              ]
+            : []),
         ]}
       />
     </>

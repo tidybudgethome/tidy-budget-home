@@ -265,3 +265,50 @@ export function formatDate(date: string): string {
     timeZone: "UTC",
   });
 }
+
+export type Faq = { question: string; answer: string };
+
+/** Markdown to plain text for structured data: keeps hyphens and numbers. */
+function plainText(markdown: string): string {
+  return markdown
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/(\*\*|__)(.*?)\1/g, "$2")
+    .replace(/(^|\s)[*_](\S[^*_]*\S|\S)[*_](?=\s|$|[.,!?])/g, "$1$2")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Reads the "Frequently Asked Questions" (or "FAQ") H2 section of an article.
+ * Each question is an H3 (or a bold line ending in "?"); the answer is the
+ * text below it. Used for FAQPage structured data, so writers do nothing extra.
+ */
+export function extractFaqs(markdown: string): Faq[] {
+  const lines = markdown.split("\n");
+  const start = lines.findIndex((l) => /^##\s+.*\b(frequently asked questions|faqs?)\b/i.test(l));
+  if (start < 0) return [];
+  const faqs: Faq[] = [];
+  let current: { question: string; answer: string[] } | null = null;
+  const push = () => {
+    if (!current) return;
+    const answer = plainText(current.answer.join("\n"));
+    if (current.question && answer) faqs.push({ question: current.question, answer });
+  };
+  for (const line of lines.slice(start + 1)) {
+    if (/^##\s/.test(line)) break;
+    const h3 = /^###\s+(.+?)\s*#*\s*$/.exec(line);
+    const bold = /^\s*\*\*(.+\?)\*\*\s*$/.exec(line);
+    if (h3 || bold) {
+      push();
+      current = { question: plainText((h3 ?? bold)![1]), answer: [] };
+    } else if (current && !/^\s*!\[/.test(line) && !/^\s*</.test(line)) {
+      current.answer.push(line);
+    }
+  }
+  push();
+  return faqs;
+}

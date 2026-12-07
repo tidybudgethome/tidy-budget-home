@@ -209,3 +209,22 @@
   scrollbar-width: thin;
   scrollbar-color: var(--color-line) transparent;
 }
+
+/* Key takeaways: square accent markers instead of round bullets */
+.prose .not-prose.key-takeaways .box-body ul {
+  list-style: none;
+  padding-left: 0;
+}
+.key-takeaways .box-body li {
+  position: relative;
+  padding-left: 1.4em;
+}
+.key-takeaways .box-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.45em;
+  height: 0.45em;
+  background: var(--color-accent);
+}

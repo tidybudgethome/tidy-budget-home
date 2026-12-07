@@ -57,6 +57,19 @@ export function ShoppingList({
   );
 }
 
+/**
+ * <KeyTakeaways> with a short Markdown list. Put it right after the intro:
+ * search engines and AI assistants quote these direct answers.
+ */
+export function KeyTakeaways({ title = "Key takeaways", children }: { title?: string; children: ReactNode }) {
+  return (
+    <aside aria-label={title} className="not-prose key-takeaways my-10 border-y-2 border-ink py-6">
+      <p className="kicker mb-4 text-accent">{title}</p>
+      <div className="box-body text-[17px] leading-relaxed text-ink">{children}</div>
+    </aside>
+  );
+}
+
 /** <QuickTip>One short practical tip.</QuickTip> */
 export function QuickTip({ children }: { children: ReactNode }) {
   return <Box label="Quick tip">{children}</Box>;
@@ -97,5 +110,6 @@ export const mdxComponents = {
   SavingsBox,
   ShoppingList,
   QuickTip,
+  KeyTakeaways,
   Checklist,
 };
