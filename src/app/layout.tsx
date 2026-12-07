@@ -37,6 +37,10 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true, "max-image-preview": "large" },
+  verification: {
+    // Pinterest domain claim (Pinterest > Settings > Claimed accounts)
+    other: { "p:domain_verify": "09621be3c00b2e379ccf368082b13ea2" },
+  },
 };
 
 export const viewport: Viewport = {
