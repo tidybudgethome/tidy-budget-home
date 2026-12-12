@@ -11,15 +11,8 @@ const POSTS_DIR = path.join(process.cwd(), "content", "blog");
 const SHOW_DRAFTS =
   process.env.NODE_ENV === "development" || process.env.SHOW_DRAFTS === "true";
 
-// Scheduled publishing: a post whose date is after today (US Eastern time)
-// stays hidden until a build runs on or after that date. The daily rebuild
-// (.github/workflows/daily-rebuild.yml) makes it appear on its day.
-const TODAY = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "America/New_York",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-}).format(new Date());
+// No date gate: when the owner says publish, the article goes live on the
+// next build at that same time, whatever its date. Only drafts stay hidden.
 
 // Google shows about 150 to 160 characters of a description.
 const MIN_EXCERPT = 140;
@@ -38,7 +31,7 @@ export type PostMeta = {
   featured: boolean;
   popular: boolean;
   draft: boolean;
-  /** Date is in the future: hidden on the live site until that day. */
+  /** Kept for compatibility; posts are never date-gated. */
   scheduled: boolean;
   keywords: string[];
 };
@@ -104,7 +97,7 @@ function readPostFile(file: string): Post {
     featured: Boolean(data.featured),
     popular: Boolean(data.popular),
     draft: Boolean(data.draft),
-    scheduled: toDateString(data.date) > TODAY,
+    scheduled: false,
     keywords,
     content,
   };
@@ -119,7 +112,7 @@ function loadAll(): Post[] {
     .readdirSync(POSTS_DIR)
     .filter((f) => /\.mdx?$/.test(f))
     .map(readPostFile)
-    .filter((p) => SHOW_DRAFTS || (!p.draft && !p.scheduled))
+    .filter((p) => SHOW_DRAFTS || !p.draft)
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.title.localeCompare(b.title)));
 
   const seen = new Set<string>();
