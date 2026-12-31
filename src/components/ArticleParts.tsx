@@ -1,22 +1,48 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { PostMeta } from "@/lib/posts";
-import { LogoMark } from "./Logo";
+import { author } from "@/lib/site";
 
-export function AuthorBox() {
+/**
+ * Full author box: circular photo, name, role and bio. Used at the end of
+ * every article and on the About page (where the name is not a link).
+ * On phones the bio drops below the photo and name; from sm up it sits beside the photo.
+ */
+export function AuthorBox({
+  label = "Written by",
+  linkName = true,
+  className = "mt-14",
+}: {
+  label?: string;
+  linkName?: boolean;
+  className?: string;
+}) {
   return (
-    <section className="mt-14 flex gap-5 border-t border-ink pt-6">
-      <LogoMark size={56} />
+    <section
+      aria-label={`About the author, ${author.name}`}
+      className={`grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-4 bg-panel px-6 py-6 sm:items-start sm:gap-x-7 sm:px-8 sm:py-8 ${className}`}
+    >
+      <Image
+        src={author.image}
+        alt={author.name}
+        width={112}
+        height={112}
+        className="size-20 shrink-0 rounded-full object-cover sm:row-span-2 sm:size-28"
+      />
       <div>
-        <p className="kicker text-muted">Written by</p>
-        <p className="mt-1 font-display text-xl">Tidy Budget Home</p>
-        <p className="mt-2 text-[15px] leading-relaxed text-ink/75">
-          Simple home systems for busy moms. Every setup is under $50 and every routine takes 10 to 15 minutes.
-          Prices are checked at Walmart and Dollar Tree.{" "}
-          <Link href="/about" className="underline decoration-accent underline-offset-2 hover:text-accent">
-            About us
-          </Link>
+        <p className="kicker text-accent">{label}</p>
+        <p className="mt-1.5 font-display text-2xl leading-tight text-ink">
+          {linkName ? (
+            <Link href={author.profilePath} className="hover:text-accent">
+              {author.name}
+            </Link>
+          ) : (
+            author.name
+          )}
         </p>
+        <p className="mt-1 text-sm leading-snug text-muted">{author.jobTitle}</p>
       </div>
+      <p className="col-span-2 text-[15px] leading-relaxed text-ink/80 sm:col-span-1 sm:col-start-2">{author.bio}</p>
     </section>
   );
 }

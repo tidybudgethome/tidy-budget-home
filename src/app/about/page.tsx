@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AuthorBox } from "@/components/ArticleParts";
 import PageShell from "@/components/PageShell";
 import { categories } from "@/lib/site";
 
@@ -12,7 +13,11 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <PageShell title="About Tidy Budget Home" intro="Simple systems that keep a family home tidy and keep more money in your pocket.">
+    <PageShell
+      title="About Tidy Budget Home"
+      intro="Simple systems that keep a family home tidy and keep more money in your pocket."
+      lead={<AuthorBox label="About the author" linkName={false} className="mt-8" />}
+    >
       <h2>Who this blog is for</h2>
       <p>
         Tidy Budget Home is written for busy moms in the USA who run a small home for a family of about four. You do

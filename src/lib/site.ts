@@ -22,6 +22,15 @@ export const site = {
   pinterestUrl: process.env.NEXT_PUBLIC_PINTEREST_URL || "https://www.pinterest.com/TidyHomeBudget/",
 };
 
+// The writer shown on every article (byline, author box, Article schema) and on the About page.
+export const author = {
+  name: "Sarah Mitchell",
+  jobTitle: "Home Organization and Family Budget Writer",
+  image: "/images/sarah-mitchell-author.webp",
+  profilePath: "/about",
+  bio: "Sarah Mitchell writes about simple home organization and practical ways for busy families to save money. Her ideas focus on small homes, realistic routines and affordable storage solutions that fit everyday family life. From kitchen organization and meal planning to weekly cleaning routines and family budgeting, Sarah shares clear step by step ideas that help busy moms keep a calm home without spending more than they need to.",
+};
+
 export type Category = {
   slug: string;
   name: string;

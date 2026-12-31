@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import ArticleCard from "@/components/ArticleCard";
 import AdSlot from "@/components/AdSlot";
@@ -19,7 +20,7 @@ import {
   splitAtMiddle,
 } from "@/lib/posts";
 import { renderMdx } from "@/lib/mdx";
-import { absoluteUrl, getCategory, site } from "@/lib/site";
+import { absoluteUrl, author, getCategory, site } from "@/lib/site";
 
 // Static export needs at least one path; this placeholder renders a 404.
 const EMPTY = "__no-posts-yet__";
@@ -40,6 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
     title: post.title,
     description: post.excerpt,
     keywords: post.keywords,
+    authors: [{ name: author.name, url: absoluteUrl(author.profilePath) }],
     alternates: { canonical: url },
     robots: post.draft || post.scheduled ? { index: false, follow: false } : undefined,
     openGraph: {
@@ -49,7 +51,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       description: post.excerpt,
       publishedTime: post.date,
       modifiedTime: post.updated ?? post.date,
-      authors: [site.author],
+      authors: [author.name],
       section: post.categoryName,
       tags: post.keywords,
       images: [{ url: post.coverImage || site.defaultOgImage, width: 1200, height: 675, alt: post.coverAlt }],
@@ -84,18 +86,34 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
           </div>
           <h1 className="mt-4 text-4xl leading-[1.1] sm:text-[3.4rem]">{post.title}</h1>
           <p className="mx-auto mt-5 max-w-2xl font-display text-xl leading-snug text-ink/70">{post.excerpt}</p>
-          <p className="mt-6 text-sm text-muted">
-            By <span className="text-ink">{site.author}</span>
-            <span className="mx-2">·</span>
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {post.updated && post.updated !== post.date ? (
-              <>
-                <span className="mx-2">·</span>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
-              </>
-            ) : null}
-            <span className="mx-2">·</span>
-            {post.readingTime} min read
-          </p>
+          <div className="mt-6 flex items-center justify-center gap-3 text-sm text-muted">
+            <Image
+              src={author.image}
+              alt=""
+              width={44}
+              height={44}
+              loading="eager"
+              className="size-11 shrink-0 rounded-full object-cover"
+            />
+            <div className="text-left leading-snug">
+              <p>
+                Written by{" "}
+                <Link href={author.profilePath} className="font-medium text-ink hover:text-accent">
+                  {author.name}
+                </Link>
+              </p>
+              <p className="mt-0.5">
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                {post.updated && post.updated !== post.date ? (
+                  <>
+                    <span className="mx-1.5">·</span>Updated <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                  </>
+                ) : null}
+                <span className="mx-1.5">·</span>
+                {post.readingTime} min read
+              </p>
+            </div>
+          </div>
         </header>
 
         {post.coverImage ? (
@@ -156,7 +174,14 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             image: [image],
             datePublished: post.date,
             dateModified: post.updated ?? post.date,
-            author: { "@type": "Organization", name: site.author, url: site.url },
+            author: {
+              "@type": "Person",
+              name: author.name,
+              jobTitle: author.jobTitle,
+              image: absoluteUrl(author.image),
+              description: author.bio,
+              url: absoluteUrl(author.profilePath),
+            },
             publisher: { "@id": `${site.url}/#organization` },
             mainEntityOfPage: { "@type": "WebPage", "@id": url },
             articleSection: post.categoryName,
